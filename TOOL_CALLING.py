@@ -6,7 +6,10 @@
 
 
 from fastapi import FastAPI
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
 # In[3]:
 
@@ -40,7 +43,7 @@ prompt = ChatPromptTemplate.from_messages([
 
 llm = ChatOpenRouter(
     model="google/gemini-2.5-flash",
-    api_key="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",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
     max_tokens=4000
 )
 
